@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>MCQ Form</title>
+
+        <link href="css/bootstrap1.min.css" rel="stylesheet" />
+
+        <style>
+            /* Font */
+            @font-face {
+                font-family: "Inter";
+                font-style: normal;
+                font-weight: 400;
+                font-display: swap;
+                src: url(fonts/UcC73.woff2) format("woff2");
+            }
+
+            body {
+                /* background: #f6f7f8; */
+                font-family: "Inter", sans-serif;
+                font-size: 13px;
+            }
+
+            /* Layout */
+            .wrapper {
+                width: 33.33%;
+                margin: auto;
+                padding: 40px 10px;
+            }
+
+            /* Image */
+            .top-img {
+                text-align: center;
+                margin-bottom: 25px;
+            }
+
+            .top-img img {
+                max-width: 250px;
+            }
+
+            /* Input underline */
+            .form-control {
+                border: none;
+                border-bottom: 1px solid #ccc;
+                border-radius: 0;
+                background: transparent;
+                padding-left: 0;
+                font-size: 13px;
+            }
+
+            .form-control:focus {
+                box-shadow: none;
+                border-bottom: 2px solid #5b5ef7;
+            }
+
+            /* Label (your style) */
+            .form-label {
+                color: #536387;
+                font-weight: 500;
+                font-size: 14px;
+                line-height: 24px;
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            /* Questions */
+            .question {
+                margin-top: 25px;
+            }
+
+            /* Radio & Checkbox */
+            .form-check {
+                margin-bottom: 8px;
+            }
+
+            .form-check-label {
+                font-size: 13px;
+                color: #07074d;
+            }
+
+            /* Checked color */
+            .form-check-input:checked {
+                background-color: #5b5ef7;
+                border-color: #5b5ef7;
+            }
+
+            /* Button */
+            .btn-submit {
+                display: block;
+                width: 100%;
+                text-align: center;
+                background: #5b5ef7;
+                color: #fff;
+                border: none;
+                padding: 8px;
+                margin-top: 20px;
+            }
+
+            /* Responsive */
+            @media (max-width: 992px) {
+                .wrapper {
+                    width: 60%;
+                }
+            }
+            @media (max-width: 576px) {
+                .wrapper {
+                    width: 90%;
+                }
+            }
+
+            /* Apply to questions + options only */
+            .no-copy {
+                user-select: none;
+                -webkit-user-select: none;
+                -ms-user-select: none;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="wrapper">
+            <div class="top-img">
+                <img src="your-image-url-here.jpg" alt="" />
+            </div>
+
+            <div id="startScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;">
+  <button onclick="startExam()" class="btn btn-primary">Start Exam</button>
+</div>
+
+            <form>
+                
+
+                <!-- Name -->
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label">First name</label>
+                        <input type="text" class="form-control" placeholder="Jane" />
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Last name</label>
+                        <input type="text" class="form-control" placeholder="Cooper" />
+                    </div>
+                </div>
+
+                <!-- Radio Question -->
+                <div class="question no-copy">
+                    <label class="form-label"> All HTML code must be put which symbols? </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q1" value="1" />
+                        <label class="form-check-label">Option One</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q1" value="2" />
+                        <label class="form-check-label">Option Two</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q1" value="3" />
+                        <label class="form-check-label">Option Three</label>
+                    </div>
+                </div>
+
+                <!-- Checkbox Question -->
+                <div class="question no-copy">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="form-label">
+                        Which of the following are frontend technologies? (Multiple select)
+                    </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="html" />
+                        <label class="form-check-label">HTML</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="css" />
+                        <label class="form-check-label">CSS</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="js" />
+                        <label class="form-check-label">JavaScript</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="q2[]" value="php" />
+                        <label class="form-check-label">PHP</label>
+                    </div>
+                </div>
+
+                <!-- Another Radio -->
+                <div class="question">
+                    <label class="form-label"> What is the full definition of HTML? </label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q3" value="1" />
+                        <label class="form-check-label">Option One</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q3" value="2" />
+                        <label class="form-check-label">Option Two</label>
+                    </div>
+                </div>
+
+                <button class="btn-submit">Submit</button>
+            </form>
+        </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // Block right click
+                document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+                // Block copy, cut, paste
+                ["copy", "cut", "paste"].forEach((evt) => {
+                    document.addEventListener(evt, (e) => e.preventDefault());
+                });
+
+                // Block text selection via mouse
+                document.addEventListener("selectstart", (e) => e.preventDefault());
+
+                // Block common devtools & copy shortcuts
+                document.addEventListener("keydown", function (e) {
+                    // Ctrl/Cmd shortcuts
+                    if (e.ctrlKey || e.metaKey) {
+                        const blocked = ["c", "x", "u", "s", "p", "a"]; // copy, cut, view-source, save, print, select-all
+                        if (blocked.includes(e.key.toLowerCase())) {
+                            e.preventDefault();
+                        }
+                    }
+
+                    // F12
+                    if (e.key === "F12") {
+                        e.preventDefault();
+                    }
+
+                    // Ctrl+Shift+I / J / C
+                    if (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) {
+                        e.preventDefault();
+                    }
+                });
+            });
+        </script>
+
+
+
+<script>
+// ====================== FULLSCREEN + BETTER MINIMIZE / TAB SWITCH (Fixed) ======================
+
+let examStarted = false;
+let tabSwitchCount = 0;
+
+async function enterFullscreen() {
+    try {
+        const elem = document.documentElement;
+        if (elem.requestFullscreen) {
+            await elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+            await elem.webkitRequestFullscreen();
+        }
+        console.log("✅ Fullscreen entered");
+        return true;
+    } catch (err) {
+        console.error("Fullscreen error:", err);
+        return false;
+    }
+}
+
+function exitFullscreen() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+}
+
+// Start Exam
+function startExam() {
+    examStarted = true;
+    document.getElementById("startScreen").style.display = "none";
+    
+    setTimeout(() => {
+        enterFullscreen();
+    }, 200);
+}
+
+// Show big prompt when fullscreen is lost or tab is hidden
+function showReturnToFullscreenPrompt(reason = "") {
+    let oldPrompt = document.getElementById("fullscreenPrompt");
+    if (oldPrompt) oldPrompt.remove();
+
+    const promptHTML = `
+        <div id="fullscreenPrompt" style="position:fixed; top:0; left:0; width:100%; height:100%; 
+             background:rgba(0,0,0,0.9); color:white; display:flex; align-items:center; 
+             justify-content:center; z-index:10000; flex-direction:column; font-family:Arial, sans-serif; text-align:center;">
+            <h2 style="color:#ff4444; margin-bottom:20px;">⚠️ Exam Security Alert</h2>
+            <p style="font-size:19px; max-width:650px;">
+                ${reason ? reason + "<br><br>" : ""}
+                You must stay in <strong>fullscreen mode</strong> during the entire exam.<br>
+                Tab switching and minimizing are not allowed.
+            </p>
+            <button onclick="returnToFullscreen()" 
+                    style="padding:16px 40px; font-size:18px; background:#5b5ef7; color:white; 
+                           border:none; border-radius:8px; cursor:pointer; margin-top:25px;">
+                🔄 Click Here to Return to Fullscreen
+            </button>
+            <p style="margin-top:40px; font-size:15px; opacity:0.85;">
+                Violations are being recorded (Tab switches: ${tabSwitchCount})
+            </p>
+        </div>
+    `;
+
+    document.body.insertAdjacentHTML("beforeend", promptHTML);
+}
+
+async function returnToFullscreen() {
+    const success = await enterFullscreen();
+    if (success) {
+        const prompt = document.getElementById("fullscreenPrompt");
+        if (prompt) prompt.remove();
+    } else {
+        alert("Please click the button again to return to fullscreen.");
+    }
+}
+
+// ================== FULLSCREEN EXIT (Esc, F11, etc.) ==================
+function handleFullscreenChange() {
+    if (examStarted && !document.fullscreenElement && !document.webkitFullscreenElement) {
+        showReturnToFullscreenPrompt("You exited fullscreen mode.");
+    }
+}
+
+document.addEventListener("fullscreenchange", handleFullscreenChange);
+document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
+
+// ================== TAB SWITCH + MINIMIZE DETECTION ==================
+document.addEventListener("visibilitychange", function () {
+    if (!examStarted) return;
+
+    if (document.hidden) {
+        tabSwitchCount++;
+        console.log("Tab hidden / minimized (visibilitychange)");
+
+        showReturnToFullscreenPrompt(`Tab switch or minimize detected (${tabSwitchCount} times)`);
+
+        if (tabSwitchCount >= 3) {
+            alert("Too many violations. Submitting exam automatically.");
+            submitExam();
+        }
+    } 
+    // When user comes back to the tab
+    else {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            setTimeout(() => {
+                showReturnToFullscreenPrompt("You returned from another tab.");
+            }, 600);
+        }
+    }
+});
+
+// Extra safety for minimize / window switch
+window.addEventListener("blur", function () {
+    if (examStarted && (document.hidden || !document.fullscreenElement)) {
+        console.log("Window blur detected");
+        // Do not show prompt immediately (to avoid too many alerts), but log it
+    }
+});
+
+// ================== BLOCK ESCAPE KEY ==================
+document.addEventListener("keydown", function(e) {
+    if (examStarted && e.key === "Escape") {
+        e.preventDefault();
+        showReturnToFullscreenPrompt("You pressed the Escape key.");
+    }
+});
+
+// ================== SUBMIT ==================
+function submitExam() {
+    examStarted = false;
+    exitFullscreen();
+
+    const prompt = document.getElementById("fullscreenPrompt");
+    if (prompt) prompt.remove();
+
+    alert("✅ Exam Submitted Successfully!");
+    // document.querySelector("form").submit();
+}
+
+document.querySelector(".btn-submit").addEventListener("click", function(e) {
+    e.preventDefault();
+    submitExam();
+});
+</script>
+    </body>
+</html>

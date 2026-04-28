@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MCQ Quiz Builder</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f6fa;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background: #fff;
+            border-right: 1px solid #ddd;
+            padding: 15px;
+        }
+
+        .question-item {
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .question-item.active {
+            background: #e9e7ff;
+            color: #5a4bff;
+            font-weight: 600;
+        }
+
+        .main-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .option-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .option-label {
+            width: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .settings-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .topbar {
+            background: #fff;
+            padding: 10px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar d-flex justify-content-between align-items-center">
+    <h5>MCQ Quiz Builder</h5>
+    <div>
+        <button class="btn btn-outline-primary btn-sm">Preview</button>
+        <button class="btn btn-primary btn-sm">Save Quiz</button>
+    </div>
+</div>
+
+<div class="container-fluid mt-3">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar">
+            <h6>Questions</h6>
+
+            <div class="question-item active">1. Sample Question</div>
+            <div class="question-item">2. Another Question</div>
+            <div class="question-item">3. Third Question</div>
+
+            <button class="btn btn-outline-primary w-100 mt-3">+ Add Question</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-7">
+            <div class="main-card">
+
+                <h5>Create Question</h5>
+
+                <!-- Question -->
+                <div class="mb-3">
+                    <label class="form-label">Question</label>
+                    <textarea class="form-control" rows="3" placeholder="Enter your question..."></textarea>
+                </div>
+
+                <!-- Question Type -->
+                <div class="mb-3">
+                    <label class="form-label">Question Type</label><br>
+
+                    <input type="radio" name="type" value="single" checked onclick="changeType('single')"> Single Choice
+                    <input type="radio" name="type" value="multiple" class="ms-3" onclick="changeType('multiple')"> Multiple Choice
+                </div>
+
+                <!-- Options -->
+                <div id="options">
+                    <label class="form-label">Answer Options</label>
+
+                    <div class="option-row">
+                        <div class="option-label">A</div>
+                        <input type="text" class="form-control" placeholder="Option text">
+                        <input type="radio" name="correct">
+                    </div>
+
+                    <div class="option-row">
+                        <div class="option-label">B</div>
+                        <input type="text" class="form-control" placeholder="Option text">
+                        <input type="radio" name="correct">
+                    </div>
+
+                    <div class="option-row">
+                        <div class="option-label">C</div>
+                        <input type="text" class="form-control" placeholder="Option text">
+                        <input type="radio" name="correct">
+                    </div>
+
+                    <div class="option-row">
+                        <div class="option-label">D</div>
+                        <input type="text" class="form-control" placeholder="Option text">
+                        <input type="radio" name="correct">
+                    </div>
+                </div>
+
+                <button class="btn btn-outline-secondary mt-2" onclick="addOption()">+ Add Option</button>
+
+                <!-- Actions -->
+                <div class="mt-4 text-end">
+                    <button class="btn btn-secondary">Cancel</button>
+                    <button class="btn btn-primary">Save Question</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Right Settings -->
+        <div class="col-md-3">
+            <div class="settings-card">
+                <h6>Settings</h6>
+
+                <div class="mb-3">
+                    <label>Marks</label>
+                    <input type="number" class="form-control" value="1">
+                </div>
+
+                <div class="mb-3">
+                    <label>Negative Marks</label>
+                    <input type="number" class="form-control" value="0">
+                </div>
+
+                <div class="mb-3">
+                    <label>Time Limit (seconds)</label>
+                    <input type="number" class="form-control" value="30">
+                </div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Shuffle Options</label>
+                </div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Allow Change Answer</label>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    let optionCount = 4;
+
+    function changeType(type) {
+        let inputs = document.querySelectorAll("#options input:last-child");
+
+        inputs.forEach(input => {
+            input.type = type === "single" ? "radio" : "checkbox";
+            input.name = type === "single" ? "correct" : "";
+        });
+    }
+
+    function addOption() {
+        optionCount++;
+        let letter = String.fromCharCode(64 + optionCount);
+
+        let container = document.getElementById("options");
+
+        let div = document.createElement("div");
+        div.className = "option-row";
+
+        div.innerHTML = `
+            <div class="option-label">${letter}</div>
+            <input type="text" class="form-control" placeholder="Option text">
+            <input type="radio" name="correct">
+        `;
+
+        container.appendChild(div);
+    }
+</script>
+
+</body>
+</html>

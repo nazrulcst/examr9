@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="keyword" content="">
+    <meta name="author" content="theme_ocean">
+    <!--! The above 6 meta tags *must* come first in the head; any other head content must come *after* these tags !-->
+    <!--! BEGIN: Apps Title-->
+    <title>Duralux || MCQ Dashboard</title>
+    <!--! END:  Apps Title-->
+    <!--! BEGIN: Favicon-->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico">
+    <!--! END: Favicon-->
+    <!--! BEGIN: Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <!--! END: Bootstrap CSS-->
+    <!--! BEGIN: Vendors CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/select2.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/select2-theme.min.css">
+    <!--! END: Vendors CSS-->
+    <!--! BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css">
+    <!--! BEGIN: Chart.js-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <!--! END: Chart.js-->
+
+    <style>
+        body {
+            background: #f5f6fa;
+        }
+
+        /* ===== Stat Cards ===== */
+        .stat-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 0.5px solid #e8e8e8;
+            transition: box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 4px 20px rgba(90, 75, 255, 0.08);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 22px;
+        }
+
+        .stat-info .stat-label {
+            font-size: 12px;
+            color: #8a8a99;
+            margin: 0 0 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .stat-info .stat-value {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .stat-info .stat-trend {
+            font-size: 12px;
+            margin: 5px 0 0;
+            font-weight: 500;
+        }
+
+        .trend-up   { color: #1D9E75; }
+        .trend-down { color: #D85A30; }
+        .trend-neu  { color: #888; }
+
+        /* ===== Cards ===== */
+        .dash-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 0.5px solid #e8e8e8;
+            height: 100%;
+        }
+
+        .dash-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin: 0 0 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f5;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dash-card-title .title-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ===== Category Bars ===== */
+        .cat-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .cat-label {
+            font-size: 12px;
+            color: #555;
+            width: 72px;
+            flex-shrink: 0;
+            font-weight: 500;
+        }
+
+        .cat-bar-wrap {
+            flex: 1;
+            height: 8px;
+            background: #f0f0f5;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .cat-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+
+        .cat-pct {
+            font-size: 11px;
+            color: #8a8a99;
+            width: 32px;
+            text-align: right;
+            flex-shrink: 0;
+            font-weight: 600;
+        }
+
+        /* ===== Leaderboard ===== */
+        .lb-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f5f8;
+            transition: background 0.15s;
+        }
+
+        .lb-row:last-child {
+            border-bottom: none;
+        }
+
+        .lb-rank {
+            font-size: 12px;
+            font-weight: 700;
+            width: 26px;
+            text-align: center;
+            flex-shrink: 0;
+            color: #aaa;
+        }
+
+        .lb-rank.gold   { color: #BA7517; }
+        .lb-rank.silver { color: #5F5E5A; }
+        .lb-rank.bronze { color: #993C1D; }
+
+        .lb-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .lb-name {
+            flex: 1;
+            font-size: 13px;
+            color: #1a1a2e;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lb-score {
+            font-size: 13px;
+            font-weight: 700;
+            color: #5a4bff;
+            flex-shrink: 0;
+        }
+
+        .lb-bar-wrap {
+            width: 50px;
+            height: 5px;
+            background: #f0f0f5;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .lb-bar {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        /* ===== Recent Activity Table ===== */
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .activity-table thead th {
+            font-size: 11px;
+            font-weight: 600;
+            color: #8a8a99;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0 12px 10px 0;
+            border-bottom: 1px solid #f0f0f5;
+            text-align: left;
+        }
+
+        .activity-table tbody td {
+            padding: 10px 12px 10px 0;
+            border-bottom: 1px solid #f5f5f8;
+            color: #444;
+            vertical-align: middle;
+        }
+
+        .activity-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .activity-table tbody tr:hover td {
+            background: #fafaff;
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.03em;
+        }
+
+        .badge-pass { background: #E1F5EE; color: #0F6E56; }
+        .badge-fail { background: #FAECE7; color: #993C1D; }
+        .badge-live { background: #EEEDFE; color: #3C3489; }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-mini-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* ===== Score donut ===== */
+        .donut-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .donut-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .donut-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .legend-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ===== Section header ===== */
+        .section-mini-header {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #5a4bff;
+            margin: 0 0 14px;
+        }
+
+        /* ===== Responsive tweaks ===== */
+        @media (max-width: 991px) {
+            .charts-bottom { flex-direction: column; }
+        }
+
+        /* ===== Filter Bar ===== */
+        .filter-bar {
+            background: #fff;
+            border-radius: 12px;
+            border: 0.5px solid #e8e8e8;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-bar-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #8a8a99;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-right: 4px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-divider {
+            width: 1px;
+            height: 22px;
+            background: #e8e8e8;
+            flex-shrink: 0;
+            margin: 0 4px;
+        }
+
+        .filter-btn {
+            background: #f5f6fa;
+            border: 1px solid #e8e8e8;
+            color: #555;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            background: #EEEDFE;
+            border-color: #b3aaff;
+            color: #534AB7;
+        }
+
+        .filter-btn.active {
+            background: #5a4bff;
+            border-color: #5a4bff;
+            color: #fff;
+        }
+
+        .filter-date-range {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+        }
+
+        .filter-date-input {
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 12px;
+            color: #444;
+            background: #f5f6fa;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.15s;
+        }
+
+        .filter-date-input:focus {
+            border-color: #5a4bff;
+            background: #fff;
+        }
+
+        .filter-date-sep {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .filter-apply-btn {
+            background: #5a4bff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+            white-space: nowrap;
+        }
+
+        .filter-apply-btn:hover {
+            background: #3a2bdd;
+        }
+
+        .active-range-label {
+            font-size: 11px;
+            color: #5a4bff;
+            font-weight: 600;
+            background: #EEEDFE;
+            padding: 3px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 767px) {
+            .filter-date-range { margin-left: 0; width: 100%; }
+            .filter-bar { gap: 8px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!--! [Start] Navigation Manu !-->
+    <nav class="nxl-navigation">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+                <a href="index.html" class="b-brand">
+                    <img src="assets/images/logo-full.png" alt="" class="logo logo-lg">
+                    <img src="assets/images/logo-abbr.png" alt="" class="logo logo-sm">
+                </a>
+            </div>
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+                    <li class="nxl-item nxl-caption">
+                        <label>Navigation</label>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-airplay"></i></span>
+                            <span class="nxl-mtext">Dashboards</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="index.html">CRM</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="analytics.html">Analytics</a></li>
+                            <li class="nxl-item"><a class="nxl-link active" href="mcq-dashboard.html">MCQ</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-help-circle"></i></span>
+                            <span class="nxl-mtext">MCQ Builder</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="leads-view.html">Questions</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="leads-create.html">Create Quiz</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="feather-sunrise fs-4 text-dark"></i>
+                        <h6 class="mt-4 text-dark fw-bolder">Downloading Center</h6>
+                        <p class="fs-11 my-3 text-dark">Duralux is a production ready CRM to get started up and running easily.</p>
+                        <a href="https://www.themewagon.com/themes/Duralux-admin" target="_blank" class="btn btn-primary text-dark w-100">Download Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!--! [End]  Navigation Manu !-->
+
+    <!--! [Start] Header !-->
+    <header class="nxl-header">
+        <div class="header-wrapper">
+            <!--! [Start] Header Left !-->
+            <div class="header-left d-flex align-items-center gap-4">
+                <!--! [Start] nxl-head-mobile-toggler !-->
+                <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
+                    <div class="hamburger hamburger--arrowturn">
+                        <div class="hamburger-box">
+                            <div class="hamburger-inner"></div>
+                        </div>
+                    </div>
+                </a>
+                <!--! [End] nxl-head-mobile-toggler !-->
+                <!--! [Start] nxl-navigation-toggle !-->
+                <div class="nxl-navigation-toggle">
+                    <a href="javascript:void(0);" id="menu-mini-button">
+                        <i class="feather-align-left"></i>
+                    </a>
+                    <a href="javascript:void(0);" id="menu-expend-button" style="display: none">
+                        <i class="feather-arrow-right"></i>
+                    </a>
+                </div>
+                <!--! [End] nxl-navigation-toggle !-->
+                <!--! [Start] nxl-lavel-mega-menu-toggle !-->
+                <div class="nxl-lavel-mega-menu-toggle d-flex d-lg-none">
+                    <a href="javascript:void(0);" id="nxl-lavel-mega-menu-open">
+                        <i class="feather-align-left"></i>
+                    </a>
+                </div>
+                <!--! [End] nxl-lavel-mega-menu-toggle !-->
+                <!--! [Start] nxl-lavel-mega-menu !-->
+                <div class="nxl-drp-link nxl-lavel-mega-menu">
+                    <div class="nxl-lavel-mega-menu-toggle d-flex d-lg-none">
+                        <a href="javascript:void(0)" id="nxl-lavel-mega-menu-hide">
+                            <i class="feather-arrow-left me-2"></i>
+                            <span>Back</span>
+                        </a>
+                    </div>
+                </div>
+                <!--! [End] nxl-lavel-mega-menu !-->
+            </div>
+            <!--! [End] Header Left !-->
+            <!--! [Start] Header Right !-->
+            <div class="header-right ms-auto">
+                <div class="d-flex align-items-center">
+                    <div class="nxl-h-item d-none d-sm-flex">
+                        <div class="full-screen-switcher">
+                            <a href="javascript:void(0);" class="nxl-head-link me-0" onclick="$('body').fullScreenHelper('toggle');">
+                                <i class="feather-maximize maximize"></i>
+                                <i class="feather-minimize minimize"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="nxl-h-item dark-light-theme">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 dark-button">
+                            <i class="feather-moon"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 light-button" style="display: none">
+                            <i class="feather-sun"></i>
+                        </a>
+                    </div>
+                    <div class="dropdown nxl-h-item">
+                        <a class="nxl-head-link me-3" data-bs-toggle="dropdown" href="#" role="button" data-bs-auto-close="outside">
+                            <i class="feather-bell"></i>
+                            <span class="badge bg-danger nxl-h-badge">3</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-notifications-menu">
+                            <div class="d-flex justify-content-between align-items-center notifications-head">
+                                <h6 class="fw-bold text-dark mb-0">Notifications</h6>
+                                <a href="javascript:void(0);" class="fs-11 text-success text-end ms-auto" data-bs-toggle="tooltip" title="Make as Read">
+                                    <i class="feather-check"></i>
+                                    <span>Make as Read</span>
+                                </a>
+                            </div>
+                            <div class="text-center notifications-footer">
+                                <a href="javascript:void(0);" class="fs-13 fw-semibold text-dark">Alls Notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" data-bs-toggle="dropdown" role="button" data-bs-auto-close="outside">
+                            <img src="assets/images/avatar/1.png" alt="user-image" class="img-fluid user-avtar me-0">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/images/avatar/1.png" alt="user-image" class="img-fluid user-avtar">
+                                    <div>
+                                        <h6 class="text-dark mb-0">Alexandra Della <span class="badge bg-soft-success text-success ms-1">PRO</span></h6>
+                                        <span class="fs-12 fw-medium text-muted">alex@example.com</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="javascript:void(0);" class="dropdown-item">
+                                <i class="feather-settings"></i>
+                                <span>Account Settings</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="./auth-login-minimal.html" class="dropdown-item">
+                                <i class="feather-log-out"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--! [End] Header Right !-->
+        </div>
+    </header>
+    <!--! [End] Header !-->
+
+    <!--! [Start] Main Content !-->
+    <main class="nxl-container">
+        <div class="nxl-content">
+
+            <!-- [ page-header ] start -->
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10">MCQ Dashboard</h5>
+                    </div>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item">MCQ Dashboard</li>
+                    </ul>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex d-md-none">
+                            <a href="javascript:void(0)" class="page-header-right-close-toggle">
+                                <i class="feather-arrow-left me-2"></i>
+                                <span>Back</span>
+                            </a>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
+                            <!-- Active filter label -->
+                            <span class="active-range-label" id="activeRangeLabel"><i class="feather-calendar" style="font-size:11px;"></i> This Year</span>
+                            <a href="leads-view.html" class="btn btn-icon btn-light-brand" title="Manage Questions">
+                                <i class="feather-help-circle"></i>
+                            </a>
+                            <a href="javascript:void(0);" class="btn btn-primary" style="background:#5a4bff;border-color:#5a4bff;">
+                                <i class="feather-plus me-2"></i>
+                                <span>New Quiz</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="d-md-none d-flex align-items-center">
+                        <a href="javascript:void(0)" class="page-header-right-open-toggle">
+                            <i class="feather-align-right fs-20"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- [ page-header ] end -->
+
+            <!-- [ Filter Bar ] start -->
+            <div class="main-content" style="padding-bottom:0;">
+                <div class="container-fluid">
+                    <div class="filter-bar">
+                        <span class="filter-bar-label">
+                            <i class="feather-filter" style="font-size:13px;"></i>
+                            Filter by:
+                        </span>
+
+                        <button class="filter-btn" onclick="applyFilter('today', this)">Today</button>
+                        <button class="filter-btn" onclick="applyFilter('week', this)">Last Week</button>
+                        <button class="filter-btn" onclick="applyFilter('month', this)">Last Month</button>
+                        <button class="filter-btn active" onclick="applyFilter('year', this)">This Year</button>
+
+                        <div class="filter-divider"></div>
+
+                        <div class="filter-date-range">
+                            <i class="feather-calendar" style="font-size:13px;color:#8a8a99;"></i>
+                            <input type="date" class="filter-date-input" id="dateFrom" title="From date">
+                            <span class="filter-date-sep">—</span>
+                            <input type="date" class="filter-date-input" id="dateTo" title="To date">
+                            <button class="filter-apply-btn" onclick="applyCustomRange()">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ Filter Bar ] end -->
+
+            <!-- [ Main Content ] start -->
+            <div class="main-content">
+                <div class="container-fluid">
+
+                    <!-- ===== ROW 1: Stat Cards ===== -->
+                    <div class="row g-3 mb-4">
+
+                        <!-- Total Questions -->
+                        <div class="col-xl-2 col-lg-4 col-sm-6">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background:#EEEDFE;">
+                                    <i class="feather-list" style="color:#534AB7;font-size:20px;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <p class="stat-label">Questions</p>
+                                    <p class="stat-value" id="statQuestions">1,248</p>
+                                    <p class="stat-trend trend-up" id="trendQuestions"><i class="feather-trending-up" style="font-size:11px;"></i> +34 this week</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Total Users -->
+                        <div class="col-xl-2 col-lg-4 col-sm-6">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background:#E1F5EE;">
+                                    <i class="feather-users" style="color:#0F6E56;font-size:20px;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <p class="stat-label">Total Users</p>
+                                    <p class="stat-value" id="statUsers">3,870</p>
+                                    <p class="stat-trend trend-up" id="trendUsers"><i class="feather-trending-up" style="font-size:11px;"></i> +128 this week</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quizzes Taken -->
+                        <div class="col-xl-2 col-lg-4 col-sm-6">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background:#E6F1FB;">
+                                    <i class="feather-edit-3" style="color:#185FA5;font-size:20px;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <p class="stat-label">Quizzes Taken</p>
+                                    <p class="stat-value" id="statQuizzes">18,542</p>
+                                    <p class="stat-trend trend-up" id="trendQuizzes"><i class="feather-trending-up" style="font-size:11px;"></i> +9.2%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pass Rate -->
+                        <div class="col-xl-2 col-lg-4 col-sm-6">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background:#EAF3DE;">
+                                    <i class="feather-check-circle" style="color:#3B6D11;font-size:20px;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <p class="stat-label">Pass Rate</p>
+                                    <p class="stat-value" id="statPassRate">72%</p>
+                                    <p class="stat-trend trend-up" id="trendPassRate"><i class="feather-trending-up" style="font-size:11px;"></i> +3% vs last mo.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Avg Score -->
+                        <div class="col-xl-2 col-lg-4 col-sm-6">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background:#FAEEDA;">
+                                    <i class="feather-bar-chart-2" style="color:#854F0B;font-size:20px;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <p class="stat-label">Avg. Score</p>
+                                    <p class="stat-value" id="statAvgScore">68.4</p>
+                                    <p class="stat-trend trend-down" id="trendAvgScore"><i class="feather-trending-down" style="font-size:11px;"></i> -1.1 pts</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Quizzes -->
+                        <div class="col-xl-2 col-lg-4 col-sm-6">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background:#FBEAF0;">
+                                    <i class="feather-layers" style="color:#72243E;font-size:20px;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <p class="stat-label">Active Quizzes</p>
+                                    <p class="stat-value" id="statActive">86</p>
+                                    <p class="stat-trend trend-neu" id="trendActive"><i class="feather-plus-circle" style="font-size:11px;"></i> 12 added</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- ===== END ROW 1 ===== -->
+
+                    <!-- ===== ROW 2: Activity Chart + Category Breakdown + Score Distribution ===== -->
+                    <div class="row g-3 mb-4">
+
+                        <!-- Daily Attempts Chart -->
+                        <div class="col-xl-6 col-lg-7">
+                            <div class="dash-card">
+                                <div class="dash-card-title">
+                                    <span class="title-dot" style="background:#5a4bff;"></span>
+                                    Daily Attempts — Last 14 Days
+                                    <span class="ms-auto fs-11 text-muted fw-normal">Apr 15 – Apr 28</span>
+                                </div>
+                                <div style="position:relative;width:100%;height:220px;">
+                                    <canvas id="activityChart" role="img" aria-label="Bar chart of daily quiz attempts over 14 days from April 15 to 28">Daily attempts ranging from 820 to 1,980.</canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Breakdown -->
+                        <div class="col-xl-3 col-lg-5">
+                            <div class="dash-card">
+                                <div class="dash-card-title">
+                                    <span class="title-dot" style="background:#1D9E75;"></span>
+                                    Attempts by Category
+                                </div>
+                                <div class="cat-row"><span class="cat-label">Science</span><div class="cat-bar-wrap"><div class="cat-bar" style="width:78%;background:#534AB7;"></div></div><span class="cat-pct">78%</span></div>
+                                <div class="cat-row"><span class="cat-label">Math</span><div class="cat-bar-wrap"><div class="cat-bar" style="width:64%;background:#185FA5;"></div></div><span class="cat-pct">64%</span></div>
+                                <div class="cat-row"><span class="cat-label">History</span><div class="cat-bar-wrap"><div class="cat-bar" style="width:51%;background:#1D9E75;"></div></div><span class="cat-pct">51%</span></div>
+                                <div class="cat-row"><span class="cat-label">English</span><div class="cat-bar-wrap"><div class="cat-bar" style="width:45%;background:#BA7517;"></div></div><span class="cat-pct">45%</span></div>
+                                <div class="cat-row"><span class="cat-label">General</span><div class="cat-bar-wrap"><div class="cat-bar" style="width:38%;background:#993C1D;"></div></div><span class="cat-pct">38%</span></div>
+                                <div class="cat-row"><span class="cat-label">Geography</span><div class="cat-bar-wrap"><div class="cat-bar" style="width:29%;background:#888780;"></div></div><span class="cat-pct">29%</span></div>
+                                <div class="cat-row mb-0"><span class="cat-label">Sports</span><div class="cat-bar-wrap"><div class="cat-bar" style="width:18%;background:#D85A30;"></div></div><span class="cat-pct">18%</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Score Distribution Donut -->
+                        <div class="col-xl-3 col-lg-6">
+                            <div class="dash-card d-flex flex-column">
+                                <div class="dash-card-title">
+                                    <span class="title-dot" style="background:#BA7517;"></span>
+                                    Score Distribution
+                                </div>
+                                <div class="donut-wrap flex-grow-1 justify-content-center" style="min-height:160px;">
+                                    <div style="position:relative;width:160px;height:160px;">
+                                        <canvas id="donutChart" role="img" aria-label="Donut chart showing score distribution: Excellent 28%, Good 30%, Average 24%, Poor 18%">Excellent 28%, Good 30%, Average 24%, Poor 18%.</canvas>
+                                    </div>
+                                    <div class="donut-legend">
+                                        <div class="donut-legend-item"><span class="legend-dot" style="background:#534AB7;"></span>Excellent (28%)</div>
+                                        <div class="donut-legend-item"><span class="legend-dot" style="background:#1D9E75;"></span>Good (30%)</div>
+                                        <div class="donut-legend-item"><span class="legend-dot" style="background:#BA7517;"></span>Average (24%)</div>
+                                        <div class="donut-legend-item"><span class="legend-dot" style="background:#D85A30;"></span>Poor (18%)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- ===== END ROW 2 ===== -->
+
+                    <!-- ===== ROW 3: Leaderboard + Recent Activity ===== -->
+                    <div class="row g-3 mb-4">
+
+                        <!-- Top 10 Leaderboard -->
+                        <div class="col-xl-4 col-lg-5">
+                            <div class="dash-card">
+                                <div class="dash-card-title">
+                                    <span class="title-dot" style="background:#BA7517;"></span>
+                                    Top 10 Ranking Users
+                                    <span class="ms-auto">
+                                        <span class="status-badge badge-live">Live</span>
+                                    </span>
+                                </div>
+                                <div id="leaderboard"></div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="col-xl-8 col-lg-7">
+                            <div class="dash-card">
+                                <div class="dash-card-title">
+                                    <span class="title-dot" style="background:#185FA5;"></span>
+                                    Recent Quiz Activity
+                                    <a href="javascript:void(0);" class="ms-auto fs-11 text-primary fw-semibold">View All</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="activity-table">
+                                        <thead>
+                                            <tr>
+                                                <th>User</th>
+                                                <th>Quiz Name</th>
+                                                <th>Category</th>
+                                                <th>Score</th>
+                                                <th>Time</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><div class="user-cell"><div class="user-mini-avatar" style="background:#EEEDFE;color:#534AB7;">AR</div>Arif Rahman</div></td>
+                                                <td>Science Q3</td>
+                                                <td><span class="status-badge" style="background:#EEEDFE;color:#3C3489;">Science</span></td>
+                                                <td><strong>94</strong>/100</td>
+                                                <td class="text-muted">12 min</td>
+                                                <td><span class="status-badge badge-pass">Pass</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><div class="user-cell"><div class="user-mini-avatar" style="background:#FBEAF0;color:#72243E;">PS</div>Priya Sharma</div></td>
+                                                <td>Math Hard</td>
+                                                <td><span class="status-badge" style="background:#E6F1FB;color:#0C447C;">Math</span></td>
+                                                <td><strong>61</strong>/100</td>
+                                                <td class="text-muted">28 min</td>
+                                                <td><span class="status-badge badge-fail">Fail</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><div class="user-cell"><div class="user-mini-avatar" style="background:#EAF3DE;color:#3B6D11;">TH</div>Tanvir Hasan</div></td>
+                                                <td>History Vol.2</td>
+                                                <td><span class="status-badge" style="background:#EAF3DE;color:#27500A;">History</span></td>
+                                                <td><strong>78</strong>/100</td>
+                                                <td class="text-muted">18 min</td>
+                                                <td><span class="status-badge badge-pass">Pass</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><div class="user-cell"><div class="user-mini-avatar" style="background:#F1EFE8;color:#5F5E5A;">LK</div>Lena Kovacs</div></td>
+                                                <td>English Grammar</td>
+                                                <td><span class="status-badge" style="background:#FAEEDA;color:#633806;">English</span></td>
+                                                <td>—</td>
+                                                <td class="text-muted">In progress</td>
+                                                <td><span class="status-badge badge-live">Live</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><div class="user-cell"><div class="user-mini-avatar" style="background:#E1F5EE;color:#0F6E56;">OF</div>Omar Faruk</div></td>
+                                                <td>General Knowledge</td>
+                                                <td><span class="status-badge" style="background:#F1EFE8;color:#444441;">General</span></td>
+                                                <td><strong>88</strong>/100</td>
+                                                <td class="text-muted">22 min</td>
+                                                <td><span class="status-badge badge-pass">Pass</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><div class="user-cell"><div class="user-mini-avatar" style="background:#EEEDFE;color:#534AB7;">MC</div>Mei Chen</div></td>
+                                                <td>Science Q1</td>
+                                                <td><span class="status-badge" style="background:#EEEDFE;color:#3C3489;">Science</span></td>
+                                                <td><strong>55</strong>/100</td>
+                                                <td class="text-muted">30 min</td>
+                                                <td><span class="status-badge badge-fail">Fail</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><div class="user-cell"><div class="user-mini-avatar" style="background:#FAECE7;color:#993C1D;">RA</div>Reza Ahmadi</div></td>
+                                                <td>Geography World</td>
+                                                <td><span class="status-badge" style="background:#F1EFE8;color:#444441;">Geography</span></td>
+                                                <td>—</td>
+                                                <td class="text-muted">In progress</td>
+                                                <td><span class="status-badge badge-live">Live</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><div class="user-cell"><div class="user-mini-avatar" style="background:#E6F1FB;color:#185FA5;">DP</div>Dian Puspita</div></td>
+                                                <td>Math Easy</td>
+                                                <td><span class="status-badge" style="background:#E6F1FB;color:#0C447C;">Math</span></td>
+                                                <td><strong>100</strong>/100</td>
+                                                <td class="text-muted">9 min</td>
+                                                <td><span class="status-badge badge-pass">Pass</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- ===== END ROW 3 ===== -->
+
+                </div>
+            </div>
+            <!-- [ Main Content ] end -->
+
+        </div>
+
+        <!-- [ Footer ] start -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium text-uppercase mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>document.write(new Date().getFullYear());</script>
+            </p>
+            <p><span>By: <a target="_blank" href="https://github.com/nazrulcst">nazrul</a></span> • <span>Distributed by: <a target="_blank" href="https://github.com/nazrulcst">Nazrul</a></span></p>
+            <div class="d-flex align-items-center gap-4">
+                <a href="javascript:void(0);" class="fs-11 fw-semibold text-uppercase">Help</a>
+                <a href="javascript:void(0);" class="fs-11 fw-semibold text-uppercase">Terms</a>
+                <a href="javascript:void(0);" class="fs-11 fw-semibold text-uppercase">Privacy</a>
+            </div>
+        </footer>
+        <!-- [ Footer ] end -->
+
+    </main>
+    <!--! [End] Main Content !-->
+
+    <!--! Footer Script !-->
+    <!--! BEGIN: Vendors JS !-->
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <!-- vendors.min.js {always must need to be top} -->
+    <script src="assets/vendors/js/select2.min.js"></script>
+    <script src="assets/vendors/js/select2-active.min.js"></script>
+    <!--! END: Vendors JS !-->
+    <!--! BEGIN: Apps Init  !-->
+    <script src="assets/js/common-init.min.js"></script>
+    <!--! END: Apps Init !-->
+    <!--! BEGIN: Theme Customizer  !-->
+    <script src="assets/js/theme-customizer-init.min.js"></script>
+    <!--! END: Theme Customizer !-->
+
+    <script>
+
+        /* ===== Filter Dataset Definitions ===== */
+        const filterData = {
+            today: {
+                label: 'Today',
+                stats: { questions: '1,248', users: '3,870', quizzes: '312', passRate: '69%', avgScore: '67.1', active: '86' },
+                trends: { questions: '+2 today', users: '+5 today', quizzes: '+9.1%', passRate: '+1% vs yesterday', avgScore: '-0.3 pts', active: '1 added' },
+                trendDir: ['up','up','up','up','down','neu'],
+                chartLabels: ['6am','7am','8am','9am','10am','11am','12pm','1pm','2pm','3pm','4pm','5pm'],
+                chartData:   [12, 28, 54, 87, 112, 98, 143, 156, 130, 118, 94, 76],
+                leaderScores: [9840, 9710, 9580, 9420, 9250, 9100, 8870, 8640, 8390, 8120],
+            },
+            week: {
+                label: 'Last Week',
+                stats: { questions: '1,248', users: '3,870', quizzes: '2,841', passRate: '70%', avgScore: '67.8', active: '86' },
+                trends: { questions: '+12 this week', users: '+31 this week', quizzes: '+8.4%', passRate: '+2% vs prev week', avgScore: '-0.6 pts', active: '4 added' },
+                trendDir: ['up','up','up','up','down','neu'],
+                chartLabels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+                chartData:   [340, 420, 510, 480, 620, 290, 181],
+                leaderScores: [9840, 9600, 9380, 9100, 8920, 8750, 8500, 8210, 7980, 7640],
+            },
+            month: {
+                label: 'Last Month',
+                stats: { questions: '1,214', users: '3,742', quizzes: '11,280', passRate: '69%', avgScore: '69.5', active: '74' },
+                trends: { questions: '+98 last month', users: '+280 last month', quizzes: '+12.1%', passRate: '-1% vs prev mo.', avgScore: '+1.1 pts', active: '18 added' },
+                trendDir: ['up','up','up','down','up','neu'],
+                chartLabels: ['Wk 1','Wk 2','Wk 3','Wk 4'],
+                chartData:   [2480, 2910, 3020, 2870],
+                leaderScores: [8940, 8720, 8510, 8290, 8080, 7900, 7680, 7430, 7200, 6980],
+            },
+            year: {
+                label: 'This Year',
+                stats: { questions: '1,248', users: '3,870', quizzes: '18,542', passRate: '72%', avgScore: '68.4', active: '86' },
+                trends: { questions: '+34 this week', users: '+128 this week', quizzes: '+9.2%', passRate: '+3% vs last mo.', avgScore: '-1.1 pts', active: '12 added' },
+                trendDir: ['up','up','up','up','down','neu'],
+                chartLabels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+                chartData:   [980, 1120, 1380, 1650, 1820, 1740, 1580, 1920, 2010, 1870, 1640, 1980],
+                leaderScores: [9840, 9710, 9580, 9420, 9250, 9100, 8870, 8640, 8390, 8120],
+            },
+        };
+
+        /* ===== Leaderboard Users (static meta) ===== */
+        const users = [
+            { name: 'Arif Rahman',   initials: 'AR', color: '#534AB7', bg: '#EEEDFE' },
+            { name: 'Dian Puspita',  initials: 'DP', color: '#0F6E56', bg: '#E1F5EE' },
+            { name: 'Mei Chen',      initials: 'MC', color: '#185FA5', bg: '#E6F1FB' },
+            { name: 'Omar Faruk',    initials: 'OF', color: '#854F0B', bg: '#FAEEDA' },
+            { name: 'Priya Sharma',  initials: 'PS', color: '#72243E', bg: '#FBEAF0' },
+            { name: 'Tanvir Hasan',  initials: 'TH', color: '#3B6D11', bg: '#EAF3DE' },
+            { name: 'Lena Kovacs',   initials: 'LK', color: '#5F5E5A', bg: '#F1EFE8' },
+            { name: 'Reza Ahmadi',   initials: 'RA', color: '#993C1D', bg: '#FAECE7' },
+            { name: 'Nadia Siddiq',  initials: 'NS', color: '#534AB7', bg: '#EEEDFE' },
+            { name: 'Chris Wangari', initials: 'CW', color: '#185FA5', bg: '#E6F1FB' },
+        ];
+
+        /* ===== Stat Card IDs ===== */
+        const statIds = ['statQuestions','statUsers','statQuizzes','statPassRate','statAvgScore','statActive'];
+        const trendIds = ['trendQuestions','trendUsers','trendQuizzes','trendPassRate','trendAvgScore','trendActive'];
+        const statKeys = ['questions','users','quizzes','passRate','avgScore','active'];
+        const trendKeys = ['questions','users','quizzes','passRate','avgScore','active'];
+        const trendIcons = {
+            up:  'feather-trending-up',
+            down:'feather-trending-down',
+            neu: 'feather-plus-circle'
+        };
+
+        /* ===== Build Leaderboard ===== */
+        function buildLeaderboard(scores) {
+            const rankLabels  = ['1st','2nd','3rd'];
+            const rankClasses = ['gold','silver','bronze'];
+            const maxScore    = scores[0];
+            const lb          = document.getElementById('leaderboard');
+            lb.innerHTML = '';
+            users.forEach((u, i) => {
+                const pct = Math.round((scores[i] / maxScore) * 100);
+                const rankCls   = rankClasses[i] || '';
+                const rankLabel = i < 3 ? rankLabels[i] : (i + 1);
+                lb.innerHTML += `
+                    <div class="lb-row">
+                        <span class="lb-rank ${rankCls}">${rankLabel}</span>
+                        <div class="lb-avatar" style="background:${u.bg};color:${u.color};">${u.initials}</div>
+                        <span class="lb-name">${u.name}</span>
+                        <span class="lb-score">${scores[i].toLocaleString()}</span>
+                        <div class="lb-bar-wrap"><div class="lb-bar" style="width:${pct}%;background:${u.color};"></div></div>
+                    </div>`;
+            });
+        }
+
+        /* ===== Update Stat Cards ===== */
+        function updateStats(d) {
+            statKeys.forEach((key, i) => {
+                document.getElementById(statIds[i]).textContent = d.stats[key];
+                const el = document.getElementById(trendIds[i]);
+                const dir = d.trendDir[i];
+                el.className = 'stat-trend trend-' + (dir === 'up' ? 'up' : dir === 'down' ? 'down' : 'neu');
+                el.innerHTML = `<i class="${trendIcons[dir]}" style="font-size:11px;"></i> ${d.trends[trendKeys[i]]}`;
+            });
+        }
+
+        /* ===== Activity Chart Instance ===== */
+        let activityChart;
+        function buildActivityChart(labels, data) {
+            if (activityChart) activityChart.destroy();
+            activityChart = new Chart(document.getElementById('activityChart'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Attempts',
+                        data: data,
+                        backgroundColor: '#CECBF6',
+                        borderColor: '#534AB7',
+                        borderWidth: 1.5,
+                        borderRadius: 5,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 10 }, maxRotation: 45, autoSkip: false, color: '#999' }
+                        },
+                        y: {
+                            grid: { color: 'rgba(0,0,0,0.05)' },
+                            ticks: {
+                                font: { size: 10 },
+                                color: '#999',
+                                callback: v => v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /* ===== Apply Filter ===== */
+        function applyFilter(key, btn) {
+            /* Reset all filter buttons */
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            const d = filterData[key];
+            document.getElementById('activeRangeLabel').innerHTML =
+                `<i class="feather-calendar" style="font-size:11px;"></i> ${d.label}`;
+
+            updateStats(d);
+            buildActivityChart(d.chartLabels, d.chartData);
+            buildLeaderboard(d.leaderScores);
+        }
+
+        /* ===== Apply Custom Date Range ===== */
+        function applyCustomRange() {
+            const from = document.getElementById('dateFrom').value;
+            const to   = document.getElementById('dateTo').value;
+            if (!from || !to) { alert('Please select both From and To dates.'); return; }
+            if (new Date(from) > new Date(to)) { alert('From date must be before To date.'); return; }
+
+            /* Deactivate preset buttons */
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+
+            const fmt = d => new Date(d).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+            document.getElementById('activeRangeLabel').innerHTML =
+                `<i class="feather-calendar" style="font-size:11px;"></i> ${fmt(from)} – ${fmt(to)}`;
+
+            /* Generate random-ish data for the custom range */
+            const days = Math.min(Math.round((new Date(to) - new Date(from)) / 86400000) + 1, 31);
+            const labels = [];
+            const data   = [];
+            const start  = new Date(from);
+            for (let i = 0; i < days; i++) {
+                const d = new Date(start);
+                d.setDate(d.getDate() + i);
+                labels.push(d.toLocaleDateString('en-GB', { day:'2-digit', month:'short' }));
+                data.push(Math.round(600 + Math.random() * 1400));
+            }
+            buildActivityChart(labels, data);
+        }
+
+        /* ===== Score Distribution Donut ===== */
+        new Chart(document.getElementById('donutChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Excellent (90-100)', 'Good (70-89)', 'Average (50-69)', 'Poor (<50)'],
+                datasets: [{
+                    data: [28, 30, 24, 18],
+                    backgroundColor: ['#534AB7', '#1D9E75', '#BA7517', '#D85A30'],
+                    borderWidth: 2,
+                    borderColor: '#fff',
+                    hoverOffset: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '68%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ' ' + ctx.label + ': ' + ctx.parsed + '%'
+                        }
+                    }
+                }
+            }
+        });
+
+        /* ===== Set default date inputs ===== */
+        (function() {
+            const today = new Date();
+            const yyyy  = today.getFullYear();
+            const mm    = String(today.getMonth() + 1).padStart(2, '0');
+            const dd    = String(today.getDate()).padStart(2, '0');
+            document.getElementById('dateTo').value   = `${yyyy}-${mm}-${dd}`;
+            const monthAgo = new Date(today);
+            monthAgo.setMonth(monthAgo.getMonth() - 1);
+            const ym = String(monthAgo.getMonth() + 1).padStart(2, '0');
+            const dm = String(monthAgo.getDate()).padStart(2, '0');
+            document.getElementById('dateFrom').value = `${monthAgo.getFullYear()}-${ym}-${dm}`;
+        })();
+
+        /* ===== Boot with default (year) ===== */
+        applyFilter('year', null);
+
+    </script>
+</body>
+
+</html>
